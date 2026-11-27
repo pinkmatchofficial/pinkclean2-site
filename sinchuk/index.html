@@ -70,6 +70,19 @@
 .factors{counter-reset:f;list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
 .factors li{background:#fff;border:1.5px solid #F6D3DF;border-radius:12px;padding:11px 14px 11px 44px;position:relative;font-size:14.5px}
 .factors li::before{counter-increment:f;content:counter(f);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
+@media (prefers-color-scheme:dark){
+.svc a,.area div,.promise div,.extra2 div,.factors li{background:var(--field);border-color:var(--line)}
+.svc i{background:var(--accent-soft)}
+.fit a{background:var(--accent-softer);border-color:var(--line)}
+.vs{border-color:var(--line)}
+.vs th,.vs td{border-bottom-color:var(--line)}
+.vs thead th{background:var(--accent-softer);color:var(--fg)}
+.vs thead th.us{background:#D6336C;color:#fff}
+.vs td:first-child{background:var(--field);color:var(--muted)}
+.vs td.us{background:var(--accent-soft);color:var(--accent-deep)}
+.vs td.no{color:var(--off)}
+.ph-wait{background:var(--field);border-color:var(--line)}
+}
 </style>
 </head>
 <body class="has-dock">
