@@ -17,7 +17,8 @@
 <style>
 /* 청소 전용 보정 */
 .mcard.cl{background:linear-gradient(170deg,#e24880,#c42460)}
-.call2 .c2-av{display:none}
+.call2 .c2-av{background-image:url(/static/face_clean.jpg)}
+.mcard.cl img{right:-30px;bottom:-46px;height:300px}
 .mcard .art{position:absolute;right:-10px;bottom:-8px;width:210px;height:auto}
 .svc{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
 .svc a{display:flex;gap:12px;align-items:center;background:#fff;border:1.5px solid #F6D3DF;border-radius:14px;padding:13px 14px;color:inherit;text-decoration:none}
@@ -51,15 +52,7 @@
   <div class="mcard cl" aria-label="핑크홈클린">
     <div class="mt"><b>입주청소<br>이사청소<br>거주청소</b>
       <div class="bd"><span class="y">견적 먼저 안내</span><span class="w">청소 후 함께 검수</span></div></div>
-    <svg class="art" viewBox="0 0 220 240" aria-hidden="true">
-      <circle cx="132" cy="122" r="86" fill="rgba(255,255,255,.14)"/>
-      <path d="M58 118 132 62l74 56v104H58z" fill="#fff"/>
-      <path d="M46 124 132 56l86 68" fill="none" stroke="#FFE14D" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-      <rect x="82" y="138" width="40" height="40" rx="6" fill="#FCE8EF"/><rect x="142" y="138" width="40" height="40" rx="6" fill="#FCE8EF"/>
-      <path d="M102 138v40M82 158h40M162 138v40M142 158h40" stroke="#fff" stroke-width="3"/>
-      <rect x="112" y="188" width="40" height="34" rx="4" fill="#F6C4D6"/>
-      <g fill="#FFE14D"><path d="M40 70l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M196 40l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M28 170l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z"/></g>
-    </svg>
+    <img src="/static/model_clean.webp" alt="" fetchpriority="high">
   </div>
 
   <div class="pstrip"><div class="pl"><small>견적 상담</small><b>무료</b></div><div class="pr"><span>평수와 일정 맞춰<br>금액 먼저 안내</span></div></div>
