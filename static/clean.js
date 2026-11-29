@@ -1,0 +1,119 @@
+/* 핑크홈클린 공통 스크립트. 페이지별 값은 window.PC (build_clean.py가 넣음) */
+(function () {
+  var PC = window.PC || {};
+  var $ = function (id) { return document.getElementById(id); };
+  var Q = new URLSearchParams(location.search);
+  var QTXT = ((Q.get('n_query') || '') + ' ' + (Q.get('n_keyword') || Q.get('utm_term') || '')).replace(/\s+/g, '');
+
+  // 1) 검색어 지역과 페이지 지역이 다르면(확장검색) 검색어 지역 페이지로 옮김
+  (function fixRegion() {
+    if (Q.get('pm_rd')) return;
+    var q = (Q.get('n_query') || Q.get('utm_term') || '').replace(/\s+/g, '');
+    var kw0 = (Q.get('n_keyword') || '').replace(/\s+/g, '');
+    if ((!q || q.length < 3) && kw0.length < 3) return;
+    var slug = PC.slug || '';
+    var isSub = slug.indexOf('/') > 0;
+    if (isSub && PC.label && (q.indexOf(PC.label) >= 0 || kw0.indexOf(PC.label) >= 0)) return;
+    fetch('/static/rg.json').then(function (r) { return r.json(); }).then(function (RG) {
+      var clean = function (t) { return t.replace(/입주청소|이사청소|거주청소|신축아파트|신축|입주|이사|거주|대청소|사이청소|청소업체|청소|업체|비용|가격|견적|추천|후기|아파트|원룸|오피스텔|빌라|줄눈|탄성코트|새집증후군|평당|전문|근처|잘하는곳|잘하는|저렴한/g, '|'); };
+      var gHits = function (text) {
+        var gk = Object.keys(RG.g).filter(function (k) { return k.length >= 2 && text.indexOf(k) >= 0; }).sort(function (a, b) { return b.length - a.length; });
+        var g = gk.length ? RG.g[gk[0]] : [];
+        if (g.length > 1) { var all = []; gk.forEach(function (k) { all = all.concat(RG.g[k]); }); var nw = all.filter(function (v, i, a) { return a.indexOf(v) !== i; }); if (nw.length) g = [nw[0]]; }
+        return g;
+      };
+      var base = slug.split('/')[0];
+      var sidoKey = base.split('-')[0];
+      var findDong = function (text) {
+        var g = gHits(text);
+        var keys = Object.keys(RG.d).filter(function (k) { return k.length >= 2 && text.indexOf(k) >= 0 && !RG.g[k]; }).sort(function (a, b) { return b.length - a.length; });
+        for (var i = 0; i < keys.length; i++) {
+          var c = RG.d[keys[i]];
+          if (g.length) c = c.filter(function (x) { return g.indexOf(x[1]) >= 0 || g.indexOf(x[0]) >= 0; });
+          else if (base) { var h = c.filter(function (x) { return x[1] === base; }); c = h.length ? h : c.filter(function (x) { return (x[1] || x[0]).split('-')[0] === sidoKey; }); }
+          if (c.length === 1) return c[0][0];
+        }
+        return '';
+      };
+      var target = findDong(clean(q));
+      if (!target && kw0) target = findDong(clean(kw0));
+      var gs = gHits(clean(q));
+      if (!target && gs.length === 1) target = gs[0];
+      if (target && target !== slug) {
+        Q.set('pm_rd', '1');
+        location.replace('/' + target + '/?' + Q.toString() + location.hash);
+      }
+    }).catch(function () {});
+  })();
+
+  // 2) 검색어에 맞춰 첫 화면 문구와 청소 종류 맞춤 (입주 · 신축 · 이사 · 거주)
+  var CATS = [
+    ['sinchuk', '입주청소', /신축/, '신축 입주청소'],
+    ['ipju', '입주청소', /입주/, '입주청소'],
+    ['isa', '이사청소', /이사|사이청소/, '이사청소'],
+    ['geoju', '거주청소', /거주|대청소/, '거주청소']
+  ];
+  var cat = null;
+  if (PC.cat) { CATS.forEach(function (c) { if (c[0] === PC.cat) cat = c; }); }
+  else if (QTXT) { for (var i = 0; i < CATS.length; i++) if (CATS[i][2].test(QTXT)) { cat = CATS[i]; break; } }
+  function setSvc(v) { [].forEach.call(document.querySelectorAll('#svcChips .chip'), function (x) { x.setAttribute('aria-pressed', String(x.textContent === v)); }); }
+  if (cat) {
+    setSvc(cat[1]);
+    var mc = $('mcard'); if (mc && !PC.cat) mc.classList.add('s-' + cat[0]);
+    if (!PC.cat && PC.short && $('heroBig')) $('heroBig').innerHTML = PC.short + '<br>' + cat[3].replace(' ', '<br>') + (cat[0] === 'sinchuk' ? '' : '<br>전문');
+  }
+
+  // 3) 칩 · 폼
+  function grp(id) { var el = $(id); if (!el) return; el.addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (!b) return; [].forEach.call(el.children, function (x) { x.setAttribute('aria-pressed', String(x === b)); }); }); }
+  function pick(id) { var b = document.querySelector('#' + id + ' .chip[aria-pressed="true"]'); return b ? b.textContent : ''; }
+  grp('svcChips'); grp('pyChips');
+  [].forEach.call(document.querySelectorAll('.svc a,.fit a'), function (a) { a.addEventListener('click', function () { setSvc(a.dataset.svc); }); });
+  var src = { media: Q.get('utm_source') || Q.get('n_media') || (document.referrer ? 'ref' : 'direct'), kw: Q.get('n_keyword') || Q.get('utm_term') || '', query: Q.get('n_query') || '', campaign: Q.get('n_campaign') || Q.get('utm_campaign') || '', cid: Q.get('n_campaign') || '', gid: Q.get('n_ad_group') || '', ref: document.referrer.slice(0, 200), device: /Mobi/i.test(navigator.userAgent) ? 'mobile' : 'pc' };
+  function err(t) { var e = $('formErr'); e.textContent = t; e.hidden = !t; }
+  function fmt(p) { return p.length === 11 ? p.slice(0, 3) + '-' + p.slice(3, 7) + '-' + p.slice(7) : p.slice(0, 3) + '-' + p.slice(3, 6) + '-' + p.slice(6); }
+  var busy = false;
+  var form = $('leadForm');
+  if (form) form.addEventListener('submit', function (e) {
+    e.preventDefault(); if (busy) return;
+    var p = $('fPhone').value.replace(/\D/g, '');
+    var area = $('fArea').value.trim().split(/\s+/).filter(Boolean);
+    if (area.length < 2) { err('청소 지역을 시, 구까지 적어주세요'); return; }
+    if (!/^01\d{8,9}$/.test(p)) { err('휴대폰 번호를 확인해주세요'); return; }
+    if (!$('fAgree').checked) { err('개인정보 동의에 체크해주세요'); return; }
+    err(''); busy = true; $('submitBtn').disabled = true;
+    var note = ['평수: ' + (pick('pyChips') || '미선택'), '희망일: ' + ($('fDate').value || '미정')].join(', ');
+    fetch('https://app.pinkmatch.kr/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+      category: '청소', name: $('fName').value.trim(), phone: fmt(p), sido: area[0].slice(0, 20), sigungu: (area[1] || '').slice(0, 30), dong: (area.slice(2).join(' ')).slice(0, 30),
+      addr: area.join(' ').slice(0, 200), req: pick('svcChips') || '입주청소', note: note, landing: (location.hostname + location.pathname).slice(0, 100), source: 'form', src: src, website: $('website').value }) })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (x) {
+        if (!x.ok) throw new Error((x.d && x.d.detail) || '접수에 실패했어요');
+        $('formCard').hidden = true; $('doneCard').hidden = false; $('doneCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        try { if (window.wcs) { wcs.trans({ type: 'lead' }); } } catch (_) {}
+      })
+      .catch(function (e) { err(typeof e.message === 'string' && e.message.length < 60 && !/fetch/i.test(e.message) ? e.message : '접수가 잠시 안 되고 있어요. 잠시 후 다시 시도해주세요'); })
+      .finally(function () { busy = false; $('submitBtn').disabled = false; });
+  });
+
+  // 4) 상담원 메시지 팝업: 전화번호(tel:)가 있을 때만. 1.5초 뒤 등장 → 10초 뒤 아이콘으로 접힘
+  (function msgPop() {
+    var tel = document.querySelector('a[href^="tel:"]');
+    if (!tel) return;
+    try { if (sessionStorage.getItem('pc_msgpop')) return; } catch (e) {}
+    var el = document.createElement('div');
+    el.className = 'msgpop'; el.id = 'msgPop'; el.hidden = true;
+    var ic = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
+    el.innerHTML = '<a class="mp-body" href="' + tel.getAttribute('href') + '" aria-label="전화 상담 연결"><span class="mp-av" aria-hidden="true" style="background-image:url(/static/face_clean.jpg)"><i></i></span><span class="mp-txt"><span class="mp-top"><b>핑크홈클린 상담원</b><small>방금</small></span><span class="mp-msg">전화로 <strong>평수</strong>랑 <strong>날짜</strong>만 말씀해주세요!</span><span class="mp-cta">' + ic + '누르면 바로 전화 연결돼요</span></span></a><button type="button" class="mp-x" aria-label="닫기">×</button>';
+    document.body.appendChild(el);
+    var body = el.querySelector('.mp-body');
+    var done = function () { try { sessionStorage.setItem('pc_msgpop', '1'); } catch (e) {} };
+    var foldT = 0;
+    var fold = function () { el.classList.add('mini'); };
+    body.addEventListener('click', function (e) {
+      if (el.classList.contains('mini')) { e.preventDefault(); el.classList.remove('mini'); clearTimeout(foldT); foldT = setTimeout(fold, 10000); return; }
+      done();
+    });
+    el.querySelector('.mp-x').addEventListener('click', function () { done(); el.classList.remove('show'); setTimeout(function () { el.hidden = true; }, 300); });
+    setTimeout(function () { el.hidden = false; requestAnimationFrame(function () { el.classList.add('show'); }); foldT = setTimeout(fold, 10000); }, 1500);
+  })();
+})();

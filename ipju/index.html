@@ -6,86 +6,17 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="핑크홈클린">
 <meta property="og:title" content="입주청소 | 핑크홈클린">
-<meta property="og:description" content="평수와 일정에 맞춰 무료 견적. 상담만 받아보셔도 됩니다.">
+<meta property="og:description" content="입주청소 전문 핑크홈클린. 공사 분진, 창틀, 샷시 레일, 수납장 안쪽까지 직접 청소합니다. 평수와 일정에 맞춰 무료 견적.">
 <meta name="robots" content="noindex">
+<link rel="canonical" href="https://2.pinkclean.kr/ipju/">
 <meta name="theme-color" content="#D6336C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/static/landing.css">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
-<style>
-/* 청소 전용 보정 */
-.fb-row{grid-template-columns:repeat(3,1fr)}
-.fb-row::before{left:16.67%;right:16.67%}
-.mcard.cl.s-ipju{background:linear-gradient(90deg,rgba(150,20,70,.82) 0%,rgba(190,35,95,.55) 50%,rgba(214,51,108,.12) 100%),url(/static/bg_ipju.jpg) 70% 45%/cover no-repeat}
-.mcard.cl.s-sinchuk{background:linear-gradient(90deg,rgba(150,20,70,.82) 0%,rgba(190,35,95,.55) 50%,rgba(214,51,108,.12) 100%),url(/static/bg_sinchuk.jpg) 70% 45%/cover no-repeat}
-.mcard.cl.s-isa{background:linear-gradient(90deg,rgba(150,20,70,.82) 0%,rgba(190,35,95,.55) 50%,rgba(214,51,108,.12) 100%),url(/static/bg_isa.jpg) 70% 45%/cover no-repeat}
-.mcard.cl.s-geoju{background:linear-gradient(90deg,rgba(150,20,70,.82) 0%,rgba(190,35,95,.55) 50%,rgba(214,51,108,.12) 100%),url(/static/bg_geoju.jpg) 70% 45%/cover no-repeat}
-
-.promise{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 4px}
-.promise div{background:#fff;border:1.5px solid #F6D3DF;border-radius:14px;padding:12px 8px 11px;text-align:center}
-.promise i{display:grid;place-items:center;width:38px;height:38px;margin:0 auto 6px;border-radius:50%;background:#D6336C}
-.promise i svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.promise b{display:block;font-size:14.5px;letter-spacing:-.5px;line-height:1.25}
-.promise span{display:block;font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.35}
-.fit{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.fit a{display:block;border-radius:14px;padding:14px 13px;background:#FFF4F8;border:1.5px solid #F6D3DF;color:inherit;text-decoration:none}
-.fit em{font-style:normal;font-size:12px;font-weight:800;color:#fff;background:#D6336C;border-radius:999px;padding:3px 9px}
-.fit b{display:block;font-size:15px;margin:9px 0 4px;letter-spacing:-.4px}
-.fit span{font-size:12.5px;color:var(--muted);line-height:1.45}
-.vs{width:100%;border-collapse:separate;border-spacing:0;margin-top:12px;font-size:13.5px;border:1.5px solid #F6D3DF;border-radius:14px;overflow:hidden}
-.vs th,.vs td{padding:11px 9px;text-align:center;border-bottom:1px solid #F6E3EA;line-height:1.35}
-.vs tr:last-child td{border-bottom:0}
-.vs thead th{background:#FFF4F8;font-size:13px}
-.vs thead th.us{background:#D6336C;color:#fff}
-.vs td:first-child{text-align:left;font-weight:700;color:#5b4650;background:#FFFAFC;width:26%}
-.vs td.us{color:#C22660;font-weight:800;background:#FFF0F5}
-.vs td.no{color:#9a8f94}
-.extra2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.extra2 div{background:#fff;border:1.5px solid #F6D3DF;border-radius:12px;padding:11px 12px}
-.extra2 b{display:block;font-size:14px}
-.extra2 span{font-size:12.5px;color:var(--muted);line-height:1.4}
-
-.mcard.cl{background:linear-gradient(90deg,rgba(150,20,70,.82) 0%,rgba(190,35,95,.55) 50%,rgba(214,51,108,.12) 100%),url(/static/bg_living.jpg) 70% 45%/cover no-repeat}
-.call2 .c2-av{background-image:url(/static/face_clean.jpg?v=2)}
-.mcard.cl{height:330px}
-.mcard.cl img{right:18px;bottom:-78px;height:370px}
-.mcard .art{position:absolute;right:-10px;bottom:-8px;width:210px;height:auto}
-.svc{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
-.svc a{display:flex;gap:12px;align-items:center;background:#fff;border:1.5px solid #F6D3DF;border-radius:14px;padding:13px 14px;color:inherit;text-decoration:none}
-.svc a[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px rgba(214,51,108,.12)}
-.svc i{flex:none;width:44px;height:44px;border-radius:12px;background:#FCE8EF;display:grid;place-items:center}
-.svc i svg{width:24px;height:24px;stroke:var(--accent);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.svc b{display:block;font-size:16px;letter-spacing:-.4px}
-.svc span{font-size:13px;color:var(--muted);line-height:1.45}
-.chk{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
-.chk li{font-size:14px;line-height:1.4;padding-left:22px;position:relative}
-.chk li::before{content:"";position:absolute;left:2px;top:4px;width:12px;height:7px;border-left:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:rotate(-45deg)}
-.ph-wait{border:1.5px dashed #E9B3C6;border-radius:12px;padding:16px;text-align:center;color:var(--muted);font-size:13px;background:#FFF7FA}
-.area{display:grid;gap:10px;margin-top:12px}
-.area div{background:#fff;border:1.5px solid #F6D3DF;border-radius:14px;padding:12px 14px}
-.area b{display:block;font-size:15px;margin-bottom:3px}
-.area span{font-size:13.5px;color:var(--muted);line-height:1.5}
-.extra{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.extra span{font-size:13px;font-weight:700;color:#C22660;background:#FCE8EF;border-radius:999px;padding:6px 12px}
-.factors{counter-reset:f;list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
-.factors li{background:#fff;border:1.5px solid #F6D3DF;border-radius:12px;padding:11px 14px 11px 44px;position:relative;font-size:14.5px}
-.factors li::before{counter-increment:f;content:counter(f);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
-@media (prefers-color-scheme:dark){
-.svc a,.area div,.promise div,.extra2 div,.factors li{background:var(--field);border-color:var(--line)}
-.svc i{background:var(--accent-soft)}
-.fit a{background:var(--accent-softer);border-color:var(--line)}
-.vs{border-color:var(--line)}
-.vs th,.vs td{border-bottom-color:var(--line)}
-.vs thead th{background:var(--accent-softer);color:var(--fg)}
-.vs thead th.us{background:#D6336C;color:#fff}
-.vs td:first-child{background:var(--field);color:var(--muted)}
-.vs td.us{background:var(--accent-soft);color:var(--accent-deep)}
-.vs td.no{color:var(--off)}
-.ph-wait{background:var(--field);border-color:var(--line)}
-}
-</style>
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="/static/icon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<link rel="stylesheet" href="/static/clean.css?v=905819ad96">
 </head>
 <body class="has-dock">
 <main class="page">
@@ -94,26 +25,30 @@
     <span class="small muted">입주청소</span>
   </header>
 
-  <div class="mcard cl s-ipju" aria-label="핑크홈클린">
-    <div class="mt"><b>입주청소,<br>새 집 그대로<br>깨끗하게</b>
+  <div class="mcard cl s-ipju" id="mcard" aria-label="핑크홈클린">
+    <div class="mt"><b id="heroBig">입주청소,<br>새 집 그대로<br>깨끗하게</b>
       <div class="bd"><span class="y">견적 먼저 안내</span><span class="w">청소 후 함께 검수</span></div></div>
     <img src="/static/model_clean.webp?v=6" alt="" fetchpriority="high">
   </div>
 
   <div class="pstrip"><div class="pl"><small>견적 상담</small><b>무료</b></div><div class="pr"><span>평수와 일정 맞춰<br>금액 먼저 안내</span></div></div>
 
+  <div id="callWrap">
+    <a class="call2" id="callBtn" href="#form" aria-label="무료 상담 신청하기"><span class="c2-av" aria-hidden="true"><i></i></span><span class="c2-t"><b>무료 상담 신청</b><small>1분이면 신청 끝</small></span><span class="c2-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span></a>
+    <p class="hint center">견적 상담은 무료이며, 신청만으로 예약이 확정되지 않아요</p>
+  </div>
+
   <section class="hero">
     <div class="badges"><span class="b1">친환경 세제</span><span class="b2">전문 장비</span></div>
     <h1 class="v2">이삿짐 들이기 전,<br>입주청소는 핑크홈클린</h1>
     <p class="lead"><b>공사 분진, 창틀, 샷시 레일, 수납장 안쪽까지</b><br><b class="nofix">핑크홈클린 직원이 직접 청소합니다.</b></p>
   </section>
-
-
-  <div id="callWrap">
-    <a class="call2" id="callBtn" href="#form" aria-label="무료 상담 신청하기"><span class="c2-av" aria-hidden="true"><i></i></span><span class="c2-t"><b>무료 상담 신청</b><small>1분이면 신청 끝</small></span><span class="c2-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span></a>
-    <p class="hint center">견적 상담은 무료이며, 신청만으로 예약이 확정되지 않아요</p>
+  <div class="scope-wrap">
     <p class="scope-note">가정집 입주청소, 이사청소, 거주청소를 합니다. 상가, 사무실, 특수청소는 상담으로 따로 안내드려요.</p>
   </div>
+
+
+
   <div class="promise" aria-label="핑크홈클린 약속">
     <div><i><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i><b>24시간<br>상담 접수</b><span>밤늦게 남겨도<br>다음 날 바로 연락</span></div>
     <div><i><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></i><b>금액 먼저<br>확정 후 진행</b><span>상담 때 정한<br>금액 그대로</span></div>
@@ -233,7 +168,7 @@
     <form id="leadForm" novalidate>
       <div><span class="hint" id="svcLabel">청소 종류 <span class="opt">(필수)</span></span>
         <div class="chips" id="svcChips" role="group" aria-labelledby="svcLabel"><button type="button" class="chip" aria-pressed="true">입주청소</button><button type="button" class="chip" aria-pressed="false">이사청소</button><button type="button" class="chip" aria-pressed="false">거주청소</button></div></div>
-      <label><span>청소 지역 <span class="opt">(시, 구, 동까지)</span></span><input id="fArea" maxlength="40" placeholder="예: 서울 송파구 잠실동" autocomplete="off"></label>
+      <label><span>청소 지역 <span class="opt">(시, 구, 동까지)</span></span><input id="fArea" maxlength="40" placeholder="예: 서울 송파구 잠실동" value="" autocomplete="off"></label>
       <div><span class="hint" id="pyLabel">평수 <span class="opt">(선택)</span></span>
         <div class="chips" id="pyChips" role="group" aria-labelledby="pyLabel"><button type="button" class="chip" aria-pressed="false">10평대</button><button type="button" class="chip" aria-pressed="false">20평대</button><button type="button" class="chip" aria-pressed="false">30평대</button><button type="button" class="chip" aria-pressed="false">40평대</button><button type="button" class="chip" aria-pressed="false">50평 이상</button></div></div>
       <label><span>희망 청소일 <span class="opt">(선택)</span></span><input id="fDate" type="date"></label>
@@ -265,36 +200,6 @@
   <a class="d-call" id="dockCall" href="#form"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>무료 상담 신청</a>
   <a class="d-form" href="#form">견적 신청</a>
 </div></div>
-<script>
-(function(){
-  var $=function(id){return document.getElementById(id)};
-  function grp(id){var el=$(id);el.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;[].forEach.call(el.children,function(x){x.setAttribute('aria-pressed',String(x===b))});});}
-  function pick(id){var b=document.querySelector('#'+id+' .chip[aria-pressed="true"]');return b?b.textContent:'';}
-  grp('svcChips');grp('pyChips');
-  [].forEach.call(document.querySelectorAll('.svc a,.fit a'),function(a){a.addEventListener('click',function(){var v=a.dataset.svc;[].forEach.call(document.querySelectorAll('#svcChips .chip'),function(x){x.setAttribute('aria-pressed',String(x.textContent===v))});});});
-  var q=new URLSearchParams(location.search);
-  var src={media:q.get('utm_source')||q.get('n_media')||(document.referrer?'ref':'direct'),kw:q.get('n_keyword')||q.get('utm_term')||'',query:q.get('n_query')||'',campaign:q.get('n_campaign')||q.get('utm_campaign')||'',cid:q.get('n_campaign')||'',gid:q.get('n_ad_group')||'',ref:document.referrer.slice(0,200),device:/Mobi/i.test(navigator.userAgent)?'mobile':'pc'};
-  function err(t){var e=$('formErr');e.textContent=t;e.hidden=!t;}
-  function fmt(p){return p.length===11?p.slice(0,3)+'-'+p.slice(3,7)+'-'+p.slice(7):p.slice(0,3)+'-'+p.slice(3,6)+'-'+p.slice(6);}
-  var busy=false;
-  $('leadForm').addEventListener('submit',function(e){e.preventDefault();if(busy)return;
-    var p=$('fPhone').value.replace(/\D/g,'');
-    var area=$('fArea').value.trim().split(/\s+/).filter(Boolean);
-    if(area.length<2){err('청소 지역을 시, 구까지 적어주세요');return;}
-    if(!/^01\d{8,9}$/.test(p)){err('휴대폰 번호를 확인해주세요');return;}
-    if(!$('fAgree').checked){err('개인정보 동의에 체크해주세요');return;}
-    err('');busy=true;$('submitBtn').disabled=true;
-    var note=['평수: '+(pick('pyChips')||'미선택'),'희망일: '+($('fDate').value||'미정')].join(', ');
-    fetch('https://app.pinkmatch.kr/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-      category:'청소',name:$('fName').value.trim(),phone:fmt(p),sido:area[0].slice(0,20),sigungu:(area[1]||'').slice(0,30),dong:(area.slice(2).join(' ')).slice(0,30),
-      addr:area.join(' ').slice(0,200),req:pick('svcChips')||'입주청소',note:note,landing:(location.hostname+location.pathname).slice(0,100),source:'form',src:src,website:$('website').value})})
-    .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d}})})
-    .then(function(x){if(!x.ok){throw new Error((x.d&&x.d.detail)||'접수에 실패했어요');}
-      $('formCard').hidden=true;$('doneCard').hidden=false;$('doneCard').scrollIntoView({behavior:'smooth',block:'center'});
-      try{if(window.wcs){wcs.trans({type:'lead'});}}catch(_){}})
-    .catch(function(e){err(typeof e.message==='string'&&e.message.length<60&&!/fetch/i.test(e.message)?e.message:'접수가 잠시 안 되고 있어요. 잠시 후 다시 시도해주세요');})
-    .finally(function(){busy=false;$('submitBtn').disabled=false;});
-  });
-})();
-</script>
+<script>window.PC={"slug": "", "label": "", "short": "", "cat": "ipju"};</script>
+<script src="/static/clean.js?v=1e5ed44eb0" defer></script>
 </body></html>

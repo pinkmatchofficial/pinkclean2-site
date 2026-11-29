@@ -1,0 +1,98 @@
+
+/* 청소 전용 보정 */
+.fb-row{grid-template-columns:repeat(3,1fr)}
+.fb-row::before{left:16.67%;right:16.67%}
+
+.promise{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 4px}
+.promise div{background:#fff;border:1.5px solid #F6D3DF;border-radius:14px;padding:12px 8px 11px;text-align:center}
+.promise i{display:grid;place-items:center;width:38px;height:38px;margin:0 auto 6px;border-radius:50%;background:#D6336C}
+.promise i svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.promise b{display:block;font-size:14.5px;letter-spacing:-.5px;line-height:1.25}
+.promise span{display:block;font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.35}
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.fit a{display:block;border-radius:14px;padding:14px 13px;background:#FFF4F8;border:1.5px solid #F6D3DF;color:inherit;text-decoration:none}
+.fit em{font-style:normal;font-size:12px;font-weight:800;color:#fff;background:#D6336C;border-radius:999px;padding:3px 9px}
+.fit b{display:block;font-size:15px;margin:9px 0 4px;letter-spacing:-.4px}
+.fit span{font-size:12.5px;color:var(--muted);line-height:1.45}
+.vs{width:100%;border-collapse:separate;border-spacing:0;margin-top:12px;font-size:13.5px;border:1.5px solid #F6D3DF;border-radius:14px;overflow:hidden}
+.vs th,.vs td{padding:11px 9px;text-align:center;border-bottom:1px solid #F6E3EA;line-height:1.35}
+.vs tr:last-child td{border-bottom:0}
+.vs thead th{background:#FFF4F8;font-size:13px}
+.vs thead th.us{background:#D6336C;color:#fff}
+.vs td:first-child{text-align:left;font-weight:700;color:#5b4650;background:#FFFAFC;width:26%}
+.vs td.us{color:#C22660;font-weight:800;background:#FFF0F5}
+.vs td.no{color:#9a8f94}
+.extra2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.extra2 div{background:#fff;border:1.5px solid #F6D3DF;border-radius:12px;padding:11px 12px}
+.extra2 b{display:block;font-size:14px}
+.extra2 span{font-size:12.5px;color:var(--muted);line-height:1.4}
+
+.mcard.cl{background:linear-gradient(90deg,rgba(150,20,70,.82) 0%,rgba(190,35,95,.55) 50%,rgba(214,51,108,.12) 100%),url(/static/bg_living.jpg) 70% 45%/cover no-repeat}
+.call2 .c2-av{background-image:url(/static/face_clean.jpg?v=2)}
+.mcard.cl{height:250px}
+.mcard.cl img{right:14px;bottom:-62px;height:300px}
+.mcard.cl .mt{top:26px}
+.mcard.cl .mt b{font-size:25px}
+.mcard .art{position:absolute;right:-10px;bottom:-8px;width:210px;height:auto}
+.svc{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+.svc a{display:flex;gap:12px;align-items:center;background:#fff;border:1.5px solid #F6D3DF;border-radius:14px;padding:13px 14px;color:inherit;text-decoration:none}
+.svc a[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px rgba(214,51,108,.12)}
+.svc i{flex:none;width:44px;height:44px;border-radius:12px;background:#FCE8EF;display:grid;place-items:center}
+.svc i svg{width:24px;height:24px;stroke:var(--accent);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.svc b{display:block;font-size:16px;letter-spacing:-.4px}
+.svc span{font-size:13px;color:var(--muted);line-height:1.45}
+.chk{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+.chk li{font-size:14px;line-height:1.4;padding-left:22px;position:relative}
+.chk li::before{content:"";position:absolute;left:2px;top:4px;width:12px;height:7px;border-left:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:rotate(-45deg)}
+.ph-wait{border:1.5px dashed #E9B3C6;border-radius:12px;padding:16px;text-align:center;color:var(--muted);font-size:13px;background:#FFF7FA}
+.area{display:grid;gap:10px;margin-top:12px}
+.area div{background:#fff;border:1.5px solid #F6D3DF;border-radius:14px;padding:12px 14px}
+.area b{display:block;font-size:15px;margin-bottom:3px}
+.area span{font-size:13.5px;color:var(--muted);line-height:1.5}
+.extra{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.extra span{font-size:13px;font-weight:700;color:#C22660;background:#FCE8EF;border-radius:999px;padding:6px 12px}
+.factors{counter-reset:f;list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.factors li{background:#fff;border:1.5px solid #F6D3DF;border-radius:12px;padding:11px 14px 11px 44px;position:relative;font-size:14.5px}
+.factors li::before{counter-increment:f;content:counter(f);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
+@media (prefers-color-scheme:dark){
+.svc a,.area div,.promise div,.extra2 div,.factors li{background:var(--field);border-color:var(--line)}
+.svc i{background:var(--accent-soft)}
+.fit a{background:var(--accent-softer);border-color:var(--line)}
+.vs{border-color:var(--line)}
+.vs th,.vs td{border-bottom-color:var(--line)}
+.vs thead th{background:var(--accent-softer);color:var(--fg)}
+.vs thead th.us{background:#D6336C;color:#fff}
+.vs td:first-child{background:var(--field);color:var(--muted)}
+.vs td.us{background:var(--accent-soft);color:var(--accent-deep)}
+.vs td.no{color:var(--off)}
+.ph-wait{background:var(--field);border-color:var(--line)}
+}
+.mcard.cl.s-ipju{background:linear-gradient(90deg,rgba(150,20,70,.82) 0%,rgba(190,35,95,.55) 50%,rgba(214,51,108,.12) 100%),url(/static/bg_ipju.jpg) 70% 45%/cover no-repeat}
+.mcard.cl.s-sinchuk{background:linear-gradient(90deg,rgba(150,20,70,.82) 0%,rgba(190,35,95,.55) 50%,rgba(214,51,108,.12) 100%),url(/static/bg_sinchuk.jpg) 70% 45%/cover no-repeat}
+.mcard.cl.s-isa{background:linear-gradient(90deg,rgba(150,20,70,.82) 0%,rgba(190,35,95,.55) 50%,rgba(214,51,108,.12) 100%),url(/static/bg_isa.jpg) 70% 45%/cover no-repeat}
+.mcard.cl.s-geoju{background:linear-gradient(90deg,rgba(150,20,70,.82) 0%,rgba(190,35,95,.55) 50%,rgba(214,51,108,.12) 100%),url(/static/bg_geoju.jpg) 70% 45%/cover no-repeat}
+#callWrap{margin-top:2px}
+.hero{margin-top:4px}
+
+/* 2026-11-29 상담원 메시지 팝업: 접속 1.5초 뒤 등장, 10초 뒤 작은 아이콘으로 접힘 */
+.msgpop{position:fixed;left:50%;bottom:calc(132px + env(safe-area-inset-bottom,0px));z-index:21;width:min(448px,calc(100% - 28px));transform:translate(-50%,14px);opacity:0;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),opacity .25s;pointer-events:none}
+.msgpop.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.mp-body{display:flex;gap:10px;align-items:flex-start;padding:12px 36px 12px 12px;border-radius:18px;background:var(--surface);border:1.5px solid #F6C9D9;box-shadow:0 10px 28px rgba(120,20,60,.22);color:var(--fg);text-decoration:none}
+.mp-av{flex:none;width:44px;height:44px;border-radius:50%;background:#f6d3df center/cover;position:relative}
+.mp-av i{position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;background:#22c55e;border:2px solid var(--surface)}
+.mp-txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.mp-top{display:flex;gap:6px;align-items:baseline}
+.mp-top b{font-size:13px;color:var(--accent-deep)}
+.mp-top small{font-size:11px;color:var(--muted)}
+.mp-msg{display:inline-block;background:var(--accent-softer);border-radius:4px 14px 14px 14px;padding:8px 11px;font-size:15px;font-weight:700;line-height:1.35;letter-spacing:-.3px}
+.mp-msg strong{color:var(--accent)}
+.mp-cta{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--accent);margin-top:2px}
+.mp-x{position:absolute;top:6px;right:8px;width:28px;height:28px;border:0;background:transparent;color:var(--muted);font-size:20px;line-height:1;cursor:pointer}
+.msgpop.mini{left:auto;right:14px;width:auto;transform:none}
+.msgpop.mini .mp-body{padding:5px;border-radius:50%;border-width:2px;border-color:var(--accent)}
+.msgpop.mini .mp-av{width:52px;height:52px}
+.msgpop.mini .mp-txt,.msgpop.mini .mp-x{display:none}
+.msgpop.mini .mp-body::after{content:"1";position:absolute;top:-2px;right:-2px;min-width:20px;height:20px;border-radius:10px;background:var(--accent);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;border:2px solid var(--surface)}
+.msgpop.mini .mp-body{position:relative;animation:mpBob 2.4s ease-in-out infinite}
+@keyframes mpBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.msgpop{transition:none}.msgpop.mini .mp-body{animation:none}}
