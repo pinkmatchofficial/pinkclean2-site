@@ -60,7 +60,7 @@
   if (cat) {
     setSvc(cat[1]);
     var mc = $('mcard'); if (mc && !PC.cat) mc.classList.add('s-' + cat[0]);
-    if (!PC.cat && $('hbCat')) $('hbCat').textContent = cat[3];
+    if (!PC.cat && $('hbCat')) $('hbCat').textContent = cat[1];
   }
 
   // 3) 칩 · 폼
