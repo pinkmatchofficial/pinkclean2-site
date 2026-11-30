@@ -95,6 +95,14 @@
       .finally(function () { busy = false; $('submitBtn').disabled = false; });
   });
 
+  // 전화 버튼 클릭 기록 (통화 기록과 시간으로 맞춰 키워드 추정)
+  [].forEach.call(document.querySelectorAll('a[href^="tel:"]'), function (a) { a.addEventListener('click', function () {
+    var body = JSON.stringify({ landing: 'clean:' + (PC.slug || PC.cat || 'main'), src: src });
+    try { if (!navigator.sendBeacon('https://app.pinkmatch.kr/api/click', new Blob([body], { type: 'text/plain' }))) throw 0; }
+    catch (e) { fetch('https://app.pinkmatch.kr/api/click', { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: body, keepalive: true }).catch(function () {}); }
+    try { if (window.wcs) { wcs.trans({ type: 'custom001' }); } } catch (_) {}
+  }); });
+
   // 4) 상담원 메시지 팝업: 전화번호(tel:)가 있을 때만. 1.5초 뒤 등장 → 10초 뒤 아이콘으로 접힘
   (function msgPop() {
     var tel = document.querySelector('a[href^="tel:"]');
