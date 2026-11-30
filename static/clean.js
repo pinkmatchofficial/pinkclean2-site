@@ -111,7 +111,7 @@
     var el = document.createElement('div');
     el.className = 'msgpop'; el.id = 'msgPop'; el.hidden = true;
     var ic = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
-    el.innerHTML = '<a class="mp-body" href="' + tel.getAttribute('href') + '" aria-label="전화 상담 연결"><span class="mp-av" aria-hidden="true" style="background-image:url(/static/face_clean.jpg)"><i></i></span><span class="mp-txt"><span class="mp-top"><b>핑크홈클린 상담원</b><small>방금</small></span><span class="mp-msg">전화로 <strong>평수</strong>랑 <strong>날짜</strong>만 말씀해주세요!</span><span class="mp-cta">' + ic + '누르면 바로 전화 연결돼요</span></span></a><button type="button" class="mp-x" aria-label="닫기">×</button>';
+    el.innerHTML = '<a class="mp-body" href="' + tel.getAttribute('href') + '" aria-label="전화 상담 연결"><span class="mp-av" aria-hidden="true" style="background-image:url(/static/face_clean.jpg)"><i></i></span><span class="mp-txt"><span class="mp-top"><b>핑크홈클린 상담원</b><small>방금</small></span><span class="mp-msg">편하게 <strong>문의</strong>해주세요!<br>친절하게 상담해드릴게요 😊</span><span class="mp-cta">' + ic + '누르면 바로 전화 연결돼요</span></span></a><button type="button" class="mp-x" aria-label="닫기">×</button>';
     document.body.appendChild(el);
     var body = el.querySelector('.mp-body');
     var done = function () { try { sessionStorage.setItem('pc_msgpop', '1'); } catch (e) {} };
