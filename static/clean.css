@@ -96,3 +96,8 @@
 .msgpop.mini .mp-body{position:relative;animation:mpBob 2.4s ease-in-out infinite}
 @keyframes mpBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){.msgpop{transition:none}.msgpop.mini .mp-body{animation:none}}
+
+.hb2{display:block;margin-top:6px;color:#fff;font-size:16px;font-weight:800;letter-spacing:-.3px;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.hb2 #hbCat{color:#FFE14D}
+.mcard.cl .mt .bd{margin-top:10px}
+.mcard.cl .mt .bd{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px}

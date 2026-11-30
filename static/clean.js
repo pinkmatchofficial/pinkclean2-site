@@ -60,7 +60,7 @@
   if (cat) {
     setSvc(cat[1]);
     var mc = $('mcard'); if (mc && !PC.cat) mc.classList.add('s-' + cat[0]);
-    if (!PC.cat && PC.short && $('heroBig')) $('heroBig').innerHTML = PC.short + '<br>' + cat[3].replace(' ', '<br>') + (cat[0] === 'sinchuk' ? '' : '<br>전문');
+    if (!PC.cat && $('hbCat')) $('hbCat').textContent = cat[3];
   }
 
   // 3) 칩 · 폼
