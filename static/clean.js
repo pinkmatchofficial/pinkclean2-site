@@ -63,6 +63,30 @@
     if (!PC.cat && $('hbCat')) $('hbCat').textContent = cat[1];
   }
 
+  // 0) 상담 시간(오전 9시~오후 6시, 한국 시간) 밖에는 전화 대신 접수 폼으로. 내일 오전에 먼저 연락한다고 안내
+  var KH = (new Date().getUTCHours() + 9) % 24;
+  var OFF = Q.get('pc_off') === '1' || (Q.get('pc_off') !== '0' && (KH < 9 || KH >= 18));
+  if (OFF) {
+    var tom = KH >= 18 ? '내일 오전' : '오늘 오전';
+    document.documentElement.classList.add('pc-off');
+    [].forEach.call(document.querySelectorAll('a[href^="tel:"]'), function (a) {
+      a.setAttribute('href', '#form'); a.removeAttribute('aria-label');
+      var b = a.querySelector('.c2-t b'), sm = a.querySelector('.c2-t small');
+      if (b) b.textContent = '상담 예약 남기기';
+      if (sm) sm.textContent = tom + ' 9시에 먼저 연락드려요';
+      var CAL = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>';
+      var ico = a.querySelector('.c2-ic'); if (ico) ico.innerHTML = CAL;
+      if (a.id === 'dockCall') { a.innerHTML = CAL.replace(/24/g, '18') + '상담 예약'; }
+    });
+    var cw = $('callWrap');
+    if (cw) {
+      var hint = cw.querySelector('.hint');
+      if (hint) hint.innerHTML = '지금은 상담 시간(오전 9시~오후 6시)이 아니에요.<br>남겨주시면 <b>' + tom + '에 가장 먼저</b> 연락드릴게요.';
+    }
+    var dn = $('doneCard') && $('doneCard').querySelector('p');
+    if (dn) dn.textContent = '상담 시간이 아니라 ' + tom + ' 9시 이후 가장 먼저 연락드릴게요. 견적만 받아보셔도 됩니다.';
+  }
+
   // 3) 칩 · 폼
   function grp(id) { var el = $(id); if (!el) return; el.addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (!b) return; [].forEach.call(el.children, function (x) { x.setAttribute('aria-pressed', String(x === b)); }); }); }
   function pick(id) { var b = document.querySelector('#' + id + ' .chip[aria-pressed="true"]'); return b ? b.textContent : ''; }
@@ -106,12 +130,15 @@
   // 4) 상담원 메시지 팝업: 전화번호(tel:)가 있을 때만. 1.5초 뒤 등장 → 10초 뒤 아이콘으로 접힘
   (function msgPop() {
     var tel = document.querySelector('a[href^="tel:"]');
-    if (!tel) return;
+    if (!tel && !OFF) return;
+    if (!document.querySelector('.call2')) return;
     try { if (sessionStorage.getItem('pc_msgpop')) return; } catch (e) {}
     var el = document.createElement('div');
     el.className = 'msgpop'; el.id = 'msgPop'; el.hidden = true;
     var ic = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
-    el.innerHTML = '<a class="mp-body" href="' + tel.getAttribute('href') + '" aria-label="전화 상담 연결"><span class="mp-av" aria-hidden="true" style="background-image:url(/static/face_clean.jpg)"><i></i></span><span class="mp-txt"><span class="mp-top"><b>핑크홈클린 상담원</b><small>방금</small></span><span class="mp-msg">편하게 <strong>문의</strong>해주세요!<br>친절하게 상담해드릴게요 😊</span><span class="mp-cta">' + ic + '누르면 바로 전화 연결돼요</span></span></a><button type="button" class="mp-x" aria-label="닫기">×</button>';
+    var MSG = OFF ? '지금은 상담 시간이 아니에요.<br><strong>남겨주시면</strong> ' + tom + '에 먼저 연락드릴게요 😊' : '편하게 <strong>문의</strong>해주세요!<br>친절하게 상담해드릴게요 😊';
+    var CTA = OFF ? '누르면 상담 예약 화면으로 가요' : ic + '누르면 바로 전화 연결돼요';
+    el.innerHTML = '<a class="mp-body" href="' + (OFF ? '#form' : tel.getAttribute('href')) + '" aria-label="' + (OFF ? '상담 예약 남기기' : '전화 상담 연결') + '"><span class="mp-av" aria-hidden="true" style="background-image:url(/static/face_clean.jpg)"><i></i></span><span class="mp-txt"><span class="mp-top"><b>핑크홈클린 상담원</b><small>방금</small></span><span class="mp-msg">' + MSG + '</span><span class="mp-cta">' + CTA + '</span></span></a><button type="button" class="mp-x" aria-label="닫기">×</button>';
     document.body.appendChild(el);
     var body = el.querySelector('.mp-body');
     var done = function () { try { sessionStorage.setItem('pc_msgpop', '1'); } catch (e) {} };
@@ -120,6 +147,7 @@
     body.addEventListener('click', function (e) {
       if (el.classList.contains('mini')) { e.preventDefault(); el.classList.remove('mini'); clearTimeout(foldT); foldT = setTimeout(fold, 10000); return; }
       done();
+      if (OFF) { e.preventDefault(); var t = $('formCard'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); el.classList.remove('show'); }
     });
     el.querySelector('.mp-x').addEventListener('click', function () { done(); el.classList.remove('show'); setTimeout(function () { el.hidden = true; }, 300); });
     setTimeout(function () { el.hidden = false; requestAnimationFrame(function () { el.classList.add('show'); }); foldT = setTimeout(fold, 10000); }, 1500);
