@@ -115,3 +115,5 @@
 .howp p{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
 .howp b{color:var(--fg)}
 @media (prefers-color-scheme:dark){.spot li,.howp div{background:var(--field);border-color:var(--line)}}
+
+.foot-op{margin:2px 0 6px}.foot-op summary{cursor:pointer;font-size:12px;display:inline-block;text-decoration:underline;text-underline-offset:2px}.foot-op p{margin:6px 0 0}
