@@ -113,7 +113,7 @@
       .then(function (x) {
         if (!x.ok) throw new Error((x.d && x.d.detail) || '접수에 실패했어요');
         $('formCard').hidden = true; $('doneCard').hidden = false; $('doneCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        try { if (window.wcs) { wcs.trans({ type: 'lead' }); } } catch (_) {}
+        if (!(x.d && x.d.status === 'free' && x.d.reason === '중복 문의') && window.pmNaverConv) window.pmNaverConv('lead');  // 네이버: 폼 접수 (중복 제외)
       })
       .catch(function (e) { err(typeof e.message === 'string' && e.message.length < 60 && !/fetch/i.test(e.message) ? e.message : '접수가 잠시 안 되고 있어요. 잠시 후 다시 시도해주세요'); })
       .finally(function () { busy = false; $('submitBtn').disabled = false; });
@@ -124,7 +124,7 @@
     var body = JSON.stringify({ landing: 'clean:' + (PC.slug || PC.cat || 'main'), src: src });
     try { if (!navigator.sendBeacon('https://app.pinkmatch.kr/api/click', new Blob([body], { type: 'text/plain' }))) throw 0; }
     catch (e) { fetch('https://app.pinkmatch.kr/api/click', { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: body, keepalive: true }).catch(function () {}); }
-    try { if (window.wcs) { wcs.trans({ type: 'custom001' }); } } catch (_) {}
+    if (window.pmNaverConv) window.pmNaverConv('custom001');  // 네이버: 전화 버튼 클릭
   }); });
 
   // 4) 상담원 메시지 팝업: 전화번호(tel:)가 있을 때만. 1.5초 뒤 등장 → 10초 뒤 아이콘으로 접힘
