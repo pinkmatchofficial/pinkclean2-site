@@ -92,7 +92,31 @@
   function pick(id) { var b = document.querySelector('#' + id + ' .chip[aria-pressed="true"]'); return b ? b.textContent : ''; }
   grp('svcChips'); grp('pyChips');
   [].forEach.call(document.querySelectorAll('.svc a,.fit a'), function (a) { a.addEventListener('click', function () { setSvc(a.dataset.svc); }); });
-  var src = { media: Q.get('utm_source') || Q.get('n_media') || (document.referrer ? 'ref' : 'direct'), kw: Q.get('n_keyword') || Q.get('utm_term') || '', query: Q.get('n_query') || '', campaign: Q.get('n_campaign') || Q.get('utm_campaign') || '', cid: Q.get('n_campaign') || '', gid: Q.get('n_ad_group') || '', ref: document.referrer.slice(0, 200), device: /Mobi/i.test(navigator.userAgent) ? 'mobile' : 'pc' };
+  // 유입 출처: 핑크배관 랜딩과 같은 규칙 (네이버 광고 꼬리표가 있으면 '네이버 파워링크', 매체 번호는 ref에 남김). 마지막 유입 기준으로 30일 기억
+  var src = (function () {
+    var g = function (k) { return (Q.get(k) || '').slice(0, 100); };
+    var ref = document.referrer && document.referrer.indexOf(location.hostname) < 0 ? document.referrer : '';
+    var host = ''; try { host = ref ? new URL(ref).hostname : ''; } catch (e) {}
+    var now = { kw: g('n_keyword') || g('utm_term') || g('keyword'), query: g('n_query'),
+      campaign: [g('n_campaign') || g('utm_campaign'), g('n_ad_group')].filter(Boolean).join(' / '),
+      cid: g('pm_cid') || g('utm_id'), gid: g('n_ad_group') || g('pm_gid'), media: '',
+      ref: (g('n_media') ? 'n_media=' + g('n_media') + ' ' : '') + ref.slice(0, 180),
+      device: /Mobi|Android|iPhone/i.test(navigator.userAgent) ? '모바일' : 'PC' };
+    if (g('n_media') || g('n_keyword') || g('n_query')) now.media = g('n_campaign_type') === '2' ? '네이버 쇼핑검색' : '네이버 파워링크';
+    else if (g('gclid') || g('gad_source')) now.media = '구글 광고';
+    else if (g('utm_source')) now.media = g('utm_source') + (g('utm_medium') ? ' / ' + g('utm_medium') : '');
+    else if (/naver\./.test(host)) now.media = '네이버 검색(자연)';
+    else if (/google\./.test(host)) now.media = '구글 검색(자연)';
+    else if (/daum\.|kakao\./.test(host)) now.media = '다음·카카오';
+    else if (host) now.media = host;
+    var saved = null; try { saved = JSON.parse(localStorage.getItem('pc_src') || 'null'); } catch (e) {}
+    if (saved && Date.now() - (saved.t || 0) > 30 * 864e5) saved = null;
+    var out = now.media ? now : (saved || now);
+    if (!out.media) out.media = '직접 방문';
+    out.device = now.device;
+    try { localStorage.setItem('pc_src', JSON.stringify(Object.assign({}, out, { t: now.media ? Date.now() : (saved ? saved.t : Date.now()) }))); } catch (e) {}
+    var r = {}; for (var k in out) if (k !== 't') r[k] = out[k]; return r;
+  })();
   function err(t) { var e = $('formErr'); e.textContent = t; e.hidden = !t; }
   function fmt(p) { return p.length === 11 ? p.slice(0, 3) + '-' + p.slice(3, 7) + '-' + p.slice(7) : p.slice(0, 3) + '-' + p.slice(3, 6) + '-' + p.slice(6); }
   var busy = false;
