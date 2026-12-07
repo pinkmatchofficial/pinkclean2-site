@@ -142,3 +142,6 @@
 #offHint[hidden]{display:none}
 
 .hero h1.v2{font-size:clamp(17px,5.5vw,28px)}
+
+.mcard.mid .mt b{font-size:22px}.mcard.long .mt b{font-size:19px;letter-spacing:-.8px}
+.mcard.xlong .mt b{font-size:16.5px;letter-spacing:-.8px}
