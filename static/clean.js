@@ -63,11 +63,11 @@
     if (!PC.cat && $('hbCat')) $('hbCat').textContent = cat[1];
   }
 
-  // 0) 상담 시간(오전 9시~밤 10시, 한국 시간) 밖에는 전화 대신 접수 폼으로. 내일 오전에 먼저 연락한다고 안내
+  // 0) 상담 시간(오전 9시~오후 6시, 한국 시간) 밖에는 전화 대신 접수 폼으로. 내일 오전에 먼저 연락한다고 안내
   var KH = (new Date().getUTCHours() + 9) % 24;
-  var OFF = Q.get('pc_off') === '1' || (Q.get('pc_off') !== '0' && (KH < 9 || KH >= 22));
+  var OFF = Q.get('pc_off') === '1' || (Q.get('pc_off') !== '0' && (KH < 9 || KH >= 18));
   if (OFF) {
-    var tom = KH >= 22 ? '내일 오전' : '오늘 오전';
+    var tom = KH >= 18 ? '내일 오전' : '오늘 오전';
     document.documentElement.classList.add('pc-off');
     [].forEach.call(document.querySelectorAll('a[href^="tel:"]'), function (a) {
       a.setAttribute('href', '#form'); a.removeAttribute('aria-label');
