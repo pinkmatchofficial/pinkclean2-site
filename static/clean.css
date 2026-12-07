@@ -117,3 +117,7 @@
 @media (prefers-color-scheme:dark){.spot li,.howp div{background:var(--field);border-color:var(--line)}}
 
 .foot-op{margin:2px 0 6px}.foot-op summary{cursor:pointer;font-size:12px;display:inline-block;text-decoration:underline;text-underline-offset:2px}.foot-op p{margin:6px 0 0}
+
+@media (max-width:359px){.spot li{font-size:13px;padding-left:8px;padding-right:6px;letter-spacing:-.4px;white-space:nowrap}}
+
+.svc .nw{white-space:nowrap}
