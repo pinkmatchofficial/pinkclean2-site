@@ -61,6 +61,7 @@
     setSvc(cat[1]);
     var mc = $('mcard'); if (mc && !PC.cat) mc.classList.add('s-' + cat[0]);
     if (!PC.cat && $('hbCat')) $('hbCat').textContent = cat[1];
+    if (!PC.cat) [].forEach.call(document.querySelectorAll('.h1c'), function (x) { x.textContent = cat[1]; });
   }
 
   // 0) 상담 시간(오전 9시~오후 6시, 한국 시간) 밖에는 전화 대신 접수 폼으로. 내일 오전에 먼저 연락한다고 안내
