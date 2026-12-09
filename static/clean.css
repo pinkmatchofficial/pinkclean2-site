@@ -30,7 +30,7 @@
 .mcard.cl{background:linear-gradient(90deg,rgba(150,20,70,.88) 0%,rgba(190,35,95,.62) 38%,rgba(214,51,108,0) 66%),url(/static/hero_clean.webp?v=1) 100% 30%/cover no-repeat}
 .call2 .c2-av{background-image:url(/static/face_clean.jpg?v=2)}
 .mcard.cl{height:212px}
-.mcard.cl img{right:26px;bottom:-34px;height:236px}
+.mcard.cl img{display:none!important}
 .mcard.cl .mt{top:26px}
 .mcard.cl .mt b{font-size:25px}
 .mcard .art{position:absolute;right:-10px;bottom:-8px;width:210px;height:auto}
