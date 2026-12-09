@@ -145,3 +145,19 @@
 
 .mcard.mid .mt b{font-size:22px}.mcard.long .mt b{font-size:19px;letter-spacing:-.8px}
 .mcard.xlong .mt b{font-size:16.5px;letter-spacing:-.8px}
+
+/* 체크리스트 위 작은 작업 사진 (크게 보이지 않게, 눌러도 확대 없음) */
+.sphoto{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 0;max-width:420px}
+.sphoto figure{margin:0;border-radius:12px;overflow:hidden;background:#F6D3DF;position:relative;pointer-events:none;-webkit-user-select:none;user-select:none}
+.sphoto img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.sphoto figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 6px 6px;font-size:12px;font-weight:700;color:#fff;text-align:center;white-space:nowrap;background:linear-gradient(transparent,rgba(60,10,30,.72))}
+/* 가장 작은 휴대폰(360px 미만): 체크 표시와 글자 겹침, 전화 버튼 사진과 번호 겹침 방지 */
+@media (max-width:359px){
+  .spot li{padding-left:26px;padding-right:6px;font-size:12.5px;letter-spacing:-.5px}
+  .spot li::before{left:9px;width:9px;height:5px}
+}
+@media (max-width:379px){
+  .call2 .c2-av{display:none}
+  .call2 .c2-t b{font-size:19px;letter-spacing:-.6px}
+  .call2 .c2-t small{font-size:12.5px}
+}
