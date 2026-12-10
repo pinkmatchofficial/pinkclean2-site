@@ -81,6 +81,7 @@
     var mc = $('mcard'); if (mc && !PC.cat) mc.classList.add('s-' + cat[0]);
     if (!PC.cat && $('hbCat')) $('hbCat').textContent = cat[1];
     if (!PC.cat) [].forEach.call(document.querySelectorAll('.h1c'), function (x) { x.textContent = cat[1]; });
+    if (['junggong', 'office', 'shop', 'factory', 'night'].indexOf(cat[0]) >= 0 && $('heroKind')) $('heroKind').textContent = '청소';
     if (cat[4]) { var lb = document.querySelector('.lead b'); if (lb) lb.textContent = cat[4]; }
     if (cat[4]) { var hd = document.querySelector('.hdr .small, header .small'); if (hd && !PC.cat) hd.textContent = (PC.short ? PC.short + ' ' : '') + cat[1]; }
   }
