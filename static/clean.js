@@ -46,8 +46,19 @@
     }).catch(function () {});
   })();
 
-  // 2) 검색어에 맞춰 첫 화면 문구와 청소 종류 맞춤 (입주 · 신축 · 이사 · 거주)
+  // 2) 검색어에 맞춰 첫 화면 문구와 청소 종류 맞춤 (입주 · 신축 · 이사 · 거주 + 준공 · 사무실 · 상가 · 공장 · 시공 · 특수청소)
+  //    [키, 접수 종류, 검색어 규칙, 제목, 첫 화면 설명(없으면 기본)]
   var CATS = [
+    ['yupum', '유품정리', /유품/, '유품정리', '유품 분류, 정리, 폐기물 처리, 마무리 청소까지'],
+    ['trash', '쓰레기집청소', /쓰레기|저장강박|특수청소|고독사/, '쓰레기집청소', '쌓인 짐과 쓰레기 반출, 분리 배출, 마무리 청소까지'],
+    ['jul', '줄눈시공', /줄눈/, '줄눈시공', '욕실, 현관, 베란다 바닥과 벽 타일 줄눈까지'],
+    ['saejib', '새집증후군', /새집증후군|새집냄새|베이크아웃|피톤치드/, '새집증후군 시공', '새 가구, 벽지, 바닥재에서 나오는 냄새와 유해물질까지'],
+    ['mold', '곰팡이제거', /곰팡이/, '곰팡이제거', '욕실 실리콘, 벽지, 베란다 벽 곰팡이까지'],
+    ['aircon', '에어컨청소', /에어컨/, '에어컨청소', '벽걸이, 스탠드, 천장형까지 분해해서 속까지'],
+    ['factory', '공장청소', /공장|창고|물류센터/, '공장청소', '작업장 바닥 기름때, 창고 먼지, 사무동까지'],
+    ['shop', '상가청소', /상가|매장|식당|카페|점포|음식점/, '상가청소', '오픈 전, 폐업 후, 인테리어 공사 뒤 매장까지'],
+    ['office', '사무실청소', /사무실|오피스|학원|병원|어린이집|교회/, '사무실청소', '이전 전후 사무실, 학원, 병원 바닥과 창틀까지'],
+    ['junggong', '준공청소', /준공|인테리어|리모델링|공사후|공사청소/, '준공청소', '공사 분진, 페인트, 실리콘 자국, 창틀 레일까지'],
     ['sinchuk', '입주청소', /신축/, '신축 입주청소'],
     ['ipju', '입주청소', /입주/, '입주청소'],
     ['isa', '이사청소', /이사|사이청소/, '이사청소'],
@@ -58,10 +69,18 @@
   else if (QTXT) { for (var i = 0; i < CATS.length; i++) if (CATS[i][2].test(QTXT)) { cat = CATS[i]; break; } }
   function setSvc(v) { [].forEach.call(document.querySelectorAll('#svcChips .chip'), function (x) { x.setAttribute('aria-pressed', String(x.textContent === v)); }); }
   if (cat) {
+    // 기본 3종(입주 · 이사 · 거주)에 없는 종류면 접수 폼에 그 종류 버튼을 맨 앞에 추가
+    var sc = $('svcChips');
+    if (sc && ![].some.call(sc.querySelectorAll('.chip'), function (x) { return x.textContent === cat[1]; })) {
+      var nb = document.createElement('button'); nb.type = 'button'; nb.className = 'chip'; nb.textContent = cat[1];
+      nb.setAttribute('aria-pressed', 'false'); sc.insertBefore(nb, sc.firstChild);
+    }
     setSvc(cat[1]);
     var mc = $('mcard'); if (mc && !PC.cat) mc.classList.add('s-' + cat[0]);
     if (!PC.cat && $('hbCat')) $('hbCat').textContent = cat[1];
     if (!PC.cat) [].forEach.call(document.querySelectorAll('.h1c'), function (x) { x.textContent = cat[1]; });
+    if (cat[4]) { var lb = document.querySelector('.lead b'); if (lb) lb.textContent = cat[4]; }
+    if (cat[4]) { var hd = document.querySelector('.hdr .small, header .small'); if (hd && !PC.cat) hd.textContent = (PC.short ? PC.short + ' ' : '') + cat[1]; }
   }
 
   // 0) 상담 시간(오전 9시~오후 7시, 한국 시간) 밖에는 전화 대신 접수 폼으로. 내일 오전에 먼저 연락한다고 안내
