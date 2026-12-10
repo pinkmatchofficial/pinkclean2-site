@@ -176,3 +176,4 @@
 .mcard.cl.s-factory{background:linear-gradient(90deg,rgba(150,20,70,.88) 0%,rgba(190,35,95,.62) 38%,rgba(214,51,108,0) 66%),url(/static/svc_factory.webp?v=2) 100% 30%/cover no-repeat}
 .mcard.cl.s-shop{background:linear-gradient(90deg,rgba(150,20,70,.88) 0%,rgba(190,35,95,.62) 38%,rgba(214,51,108,0) 66%),url(/static/svc_shop.webp?v=1) 100% 30%/cover no-repeat}
 .mcard.cl.s-jul{background:linear-gradient(90deg,rgba(150,20,70,.88) 0%,rgba(190,35,95,.62) 38%,rgba(214,51,108,0) 66%),url(/static/svc_jul.webp?v=1) 100% 30%/cover no-repeat}
+.mcard.cl.s-trash{background:linear-gradient(90deg,rgba(150,20,70,.86) 0%,rgba(190,35,95,.38) 30%,rgba(214,51,108,0) 46%),url(/static/svc_trash.webp?v=1) 60% 70%/cover no-repeat}
