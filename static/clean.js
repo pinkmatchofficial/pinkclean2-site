@@ -85,11 +85,11 @@
     if (cat[4]) { var hd = document.querySelector('.hdr .small, header .small'); if (hd && !PC.cat) hd.textContent = (PC.short ? PC.short + ' ' : '') + cat[1]; }
   }
 
-  // 0) 상담 시간(오전 9시~오후 7시, 한국 시간) 밖에는 전화 대신 접수 폼으로. 내일 오전에 먼저 연락한다고 안내
+  // 0) 상담 시간(오전 9시~밤 12시, 한국 시간) 밖에는 전화 대신 접수 폼으로. 내일 오전에 먼저 연락한다고 안내
   var KH = (new Date().getUTCHours() + 9) % 24;
-  var OFF = Q.get('pc_off') === '1' || (Q.get('pc_off') !== '0' && (KH < 9 || KH >= 19));
+  var OFF = Q.get('pc_off') === '1' || (Q.get('pc_off') !== '0' && (KH < 9));
   if (OFF) {
-    var tom = KH >= 19 ? '내일 오전' : '오늘 오전';
+    var tom = '오늘 오전';
     document.documentElement.classList.add('pc-off');
     [].forEach.call(document.querySelectorAll('a[href^="tel:"]'), function (a) {
       a.setAttribute('href', '#form'); a.removeAttribute('aria-label');
@@ -103,7 +103,7 @@
     var cw = $('callWrap');
     if (cw) {
       var hint = cw.querySelector('.hint');
-      if (hint) { hint.innerHTML = '지금은 상담 시간(오전 9시~오후 7시)이 아니에요.<br>남겨주시면 <b>' + tom + '에 가장 먼저</b> 연락드릴게요.'; hint.hidden = false; }
+      if (hint) { hint.innerHTML = '지금은 상담 시간(오전 9시~밤 12시)이 아니에요.<br>남겨주시면 <b>' + tom + '에 가장 먼저</b> 연락드릴게요.'; hint.hidden = false; }
     }
     var dn = $('doneCard') && $('doneCard').querySelector('p');
     if (dn) dn.textContent = '상담 시간이 아니라 ' + tom + ' 9시 이후 가장 먼저 연락드릴게요. 견적만 받아보셔도 됩니다.';
