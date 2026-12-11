@@ -7,7 +7,7 @@
 
   // 1) 검색어 지역과 페이지 지역이 다르면(확장검색) 검색어 지역 페이지로 옮김
   (function fixRegion() {
-    if (Q.get('pm_rd')) return;
+    if (Q.get('pm_rd') || PC.fixed) return;
     var q = (Q.get('n_query') || Q.get('utm_term') || '').replace(/\s+/g, '');
     var kw0 = (Q.get('n_keyword') || '').replace(/\s+/g, '');
     if ((!q || q.length < 3) && kw0.length < 3) return;
