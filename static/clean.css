@@ -195,3 +195,10 @@
 /* 첫 화면 카드 서비스명이 길 때 (5자 · 6자 이상) */
 .mcard.k5:not(.long):not(.xlong) .mt b{font-size:21px;letter-spacing:-.6px}
 .mcard.k6:not(.xlong) .mt b{font-size:19px;letter-spacing:-.8px}
+
+/* 누적 문의 · 하지 않는 일 */
+.trust{margin:10px 0 0;font-size:14px;color:var(--ink-2,#5b4a52);word-break:keep-all}.trust b{color:#d6336c;font-size:16px}
+.kick{display:inline-block;margin-bottom:4px;color:#d6336c;font-weight:700}
+.nope{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#fff4f7;border:1px solid #f6d3df;color:#5b4a52;line-height:1.6;word-break:keep-all}.nope b{display:block;color:#b02a5b;margin-bottom:2px}
+.aptn{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}.aptn a{display:inline-block;padding:6px 10px;border-radius:999px;background:#fff4f7;border:1px solid #f6d3df;color:#b02a5b;font-size:13.5px;text-decoration:none;white-space:nowrap}
+.nope .nw,.trust .nw{white-space:nowrap}
