@@ -81,7 +81,10 @@
     var mc = $('mcard'); if (mc && !PC.cat) mc.classList.add('s-' + cat[0]);
     if (!PC.cat && $('hbCat')) $('hbCat').textContent = cat[1];
     if (!PC.cat) [].forEach.call(document.querySelectorAll('.h1c'), function (x) { x.textContent = cat[1]; });
-    if (['junggong', 'office', 'shop', 'factory', 'night'].indexOf(cat[0]) >= 0 && $('heroKind')) $('heroKind').textContent = '청소';
+    if ($('heroKind')) {  // 첫 화면 카드: '○○ 전문 / 프리미엄 / {서비스} 브랜드'
+      $('heroKind').textContent = cat[1];
+      if (mc) { mc.classList.remove('k5', 'k6'); if (cat[1].length >= 5) mc.classList.add(cat[1].length >= 6 ? 'k6' : 'k5'); }
+    }
     if (cat[4]) { var lb = document.querySelector('.lead b'); if (lb) lb.textContent = cat[4]; }
     if (cat[4]) { var hd = document.querySelector('.hdr .small, header .small'); if (hd && !PC.cat) hd.textContent = (PC.short ? PC.short + ' ' : '') + cat[1]; }
   }

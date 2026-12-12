@@ -191,3 +191,7 @@
 .aptf li span{flex:0 0 38px;color:#8a7a82;font-size:13px}
 .aptf li b{font-size:15px}
 .aptt{margin:0;padding-left:18px;display:grid;gap:6px;word-break:keep-all;font-size:14.5px;line-height:1.55}
+
+/* 첫 화면 카드 서비스명이 길 때 (5자 · 6자 이상) */
+.mcard.k5:not(.long):not(.xlong) .mt b{font-size:21px;letter-spacing:-.6px}
+.mcard.k6:not(.xlong) .mt b{font-size:19px;letter-spacing:-.8px}
