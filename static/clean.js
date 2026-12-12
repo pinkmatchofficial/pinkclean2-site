@@ -98,7 +98,7 @@
     var q = function (s) { return document.querySelector(s); };
     if (v.chk && $('chkT')) $('chkT').textContent = v.chk;
     // 업종에 안 맞는 공통 문구 정리 (배지 · 장비 · 상태 확인 · 다시 작업 · 진행 단계 · 접수 항목 이름)
-    if (v.badge) { var bw = q('.bd .w'); if (bw) bw.textContent = v.badge; var b1 = q('.badges .b1'), b2 = q('.badges .b2'); if (b1) b1.textContent = v.badge; if (b2) b2.textContent = '무료 견적'; }
+    if (v.badge) { var bw = q('.bd .w'); if (bw) bw.textContent = v.badge; var b1 = q('.badges .b1'), b2 = q('.badges .b2'); if (b1) b1.textContent = v.badge; }
     var wd0 = document.querySelectorAll('.why > div');
     var setw = function (d, p) { if (d && p) { d.querySelector('b').textContent = p[0]; d.querySelector('span').textContent = p[1]; } };
     if (v.gear) setw(wd0[3], v.gear);
