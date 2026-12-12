@@ -202,3 +202,7 @@
 .nope{margin:0 0 10px;font-size:12.5px;line-height:1.55;color:#8a7a82;word-break:keep-all}
 .aptn{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}.aptn a{display:inline-block;padding:6px 10px;border-radius:999px;background:#fff4f7;border:1px solid #f6d3df;color:#b02a5b;font-size:13.5px;text-decoration:none;white-space:nowrap}
 .nope .nw,.trust .nw{white-space:nowrap}
+
+/* 서비스 종류: 기본 3개 + 선택된 것만, 나머지는 펼치기 */
+#svcChips:not(.open) .chip:nth-child(n+4):not([aria-pressed="true"]){display:none}
+.more-svc{font:inherit;font-size:13px;margin-top:8px;padding:0;border:0;background:none;color:#b02a5b;text-decoration:underline;text-underline-offset:3px;cursor:pointer}

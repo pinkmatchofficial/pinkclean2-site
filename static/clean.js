@@ -176,6 +176,8 @@
   function grp(id) { var el = $(id); if (!el) return; el.addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (!b) return; [].forEach.call(el.children, function (x) { x.setAttribute('aria-pressed', String(x === b)); }); }); }
   function pick(id) { var b = document.querySelector('#' + id + ' .chip[aria-pressed="true"]'); return b ? b.textContent : ''; }
   grp('svcChips'); grp('pyChips');
+  (function () { var mb = $('svcMore'), sc = $('svcChips'); if (!mb || !sc) return; mb.addEventListener('click', function () { sc.classList.add('open'); mb.hidden = true; });
+    var cur = sc.querySelector('.chip[aria-pressed="true"]'); if (cur && [].indexOf.call(sc.children, cur) >= 3) sc.insertBefore(cur, sc.firstChild); })();
   [].forEach.call(document.querySelectorAll('.svc a,.svc2 a,.fit a'), function (a) { a.addEventListener('click', function () { setSvc(a.dataset.svc); }); });
   // 유입 출처: 핑크배관 랜딩과 같은 규칙 (네이버 광고 꼬리표가 있으면 '네이버 파워링크', 매체 번호는 ref에 남김). 마지막 유입 기준으로 30일 기억
   var src = (function () {
